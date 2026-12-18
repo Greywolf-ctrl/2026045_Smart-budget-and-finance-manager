@@ -79,7 +79,7 @@ double messCalc(double *dailyBills, int const breakfastRate, int const lunchRate
 
     cout << "1)Breakfast\n" << "2)Lunch+Dinner\n" << "3)Both\n" << "4)None\n";
     cout << "Enter  your expense Type: ";
-    cin >> choice;
+    
     if (!(cin >> choice))
 {
     cin.clear();
