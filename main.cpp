@@ -4,10 +4,10 @@
 #include <string>
 #include <vector>
 #include <limits>
-using namespace std;
 #include "auth_expenses.h"
 #include "mess.h"
 #include "report.h"
+using namespace std;
 
 static void clearMainInputBuffer() {
     cin.clear();
@@ -43,6 +43,7 @@ int main() {
 
     bool isLoggedIn = false;
     int authChoice = 0;
+    
 
     // 1: UNAUTHENTICATED MENU
     while (!isLoggedIn) {
@@ -189,9 +190,15 @@ int main() {
                     clearMainInputBuffer();
                 }
 
-                int absentLunchDinner = 0, absentBreakfast = 0, presentDays = 0, absentCount = 0;
-                int status = absentCounter(absentLunchDinner, absentBreakfast, presentDays,
-                                           absentCount, targetMonth, targetYear);
+                int absentLunchDinner = 0, absentbreakfast = 0, presentDays = 0, absentCount = 0,absentDinner=0;
+                int status =absentCounter(absentLunchDinner,
+                  
+                  presentDays,
+                  absentCount,
+                  absentbreakfast,
+                  absentDinner,
+                  targetMonth,
+                  targetYear);
                 double totalMessBill = messBill(curDay, targetMonth, targetYear);
 
                 if (status == -1 || totalMessBill < 0.0) {
@@ -201,7 +208,7 @@ int main() {
                     cout << "  MESS SUMMARY FOR " << targetMonth << "/" << targetYear << "\n";
                     cout << "--------------------------------------------\n";
                     cout << "Present (All Meals)     : " << presentDays << " day(s)\n";
-                    cout << "Absent (Breakfast Only) : " << absentBreakfast << " day(s)\n";
+                    cout << "Absent (Breakfast Only) : " << absentbreakfast << " day(s)\n";
                     cout << "Absent (Lunch + Dinner) : " << absentLunchDinner << " day(s)\n";
                     cout << "Full Day Absent         : " << absentCount << " day(s)\n";
                     cout << "--------------------------------------------\n";
