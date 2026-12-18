@@ -16,32 +16,32 @@ struct Report {
 double recursiveTotal(double amounts[], int n);
 
 // finds the total of ONE category using recursion
-double recursiveCategoryTotal(double amounts[], std::string categories[],
-                              int n, const std::string& targetCategory);
+double recursiveCategoryTotal(double amounts[], string categories[],
+                              int n, const string& targetCategory);
 
 // makes a list of categories without repeating any
-std::vector<std::string> getUniqueCategories(std::string categories[], int expenseCount);
+vector<string> getUniqueCategories(string categories[], int expenseCount);
 
 // makes (category, total) pairs and sorts them from biggest to smallest
-std::vector<std::pair<std::string, double> > getSortedTypes(double amounts[],
-                                                            std::string categories[],
+vector<pair<string, double> > getSortedTypes(double amounts[],
+                                                            string categories[],
                                                             int expenseCount);
 
 // fills the report, the total comes from recursion
 Report makeReport(double amounts[], int expenseCount, int skippedCount);
 
 // prints the category by month table
-void printMonthlyAnalytics(std::ostream& out,
-                           const std::vector<std::string>& uniqueCategories,
+void printMonthlyAnalytics(ostream& out,
+                           const vector<string>& uniqueCategories,
                            double reportTable[][12]);
 
 // prints the report for one month
-void printMonthlyReport(std::ostream& out,
+void printMonthlyReport(ostream& out,
                         int targetMonth,
                         int targetYear,
                         const Report& report,
-                        const std::vector<std::pair<std::string, double> >& sortedTypes,
-                        const std::vector<std::string>& uniqueCategories,
+                        const vector<pair<string, double> >& sortedTypes,
+                        const vector<string>& uniqueCategories,
                         double reportTable[][12]);
 
 #endif
