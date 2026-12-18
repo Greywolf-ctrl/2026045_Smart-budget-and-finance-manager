@@ -27,7 +27,7 @@ static int extractYearFromDate(const string &dateStr, int fallbackYear) {
 }
 
 int main() {
-    // Initialize partner's mess files (Bill.txt and absent.txt)
+    // Initializing
     Textfiles();
 
     string loggedInUser = "";
@@ -35,7 +35,7 @@ int main() {
     double runningTotal = 0.0;
     bool isStudent = true;
 
-    // 1D Parallel Arrays (Populated by Member 1, passed to Member 2)
+    // 1D Parallel Arrays 
     double amounts[MAX_EXPENSES];
     string categories[MAX_EXPENSES];
     int months[MAX_EXPENSES];
@@ -45,9 +45,7 @@ int main() {
     bool isLoggedIn = false;
     int authChoice = 0;
 
-    // ========================================================================
-    // PHASE 1: UNAUTHENTICATED MENU
-    // ========================================================================
+    // 1: UNAUTHENTICATED MENU
     while (!isLoggedIn) {
         cout << "\n============================================\n";
         cout << "  PERSONAL FINANCE & MESS MANAGEMENT SYSTEM \n";
@@ -80,9 +78,7 @@ int main() {
         }
     }
 
-    // ========================================================================
-    // PHASE 2: AUTHENTICATED DASHBOARD
-    // ========================================================================
+    // 2: AUTHENTICATED DASHBOARD
     int menuChoice = -1;
     do {
         cout << "\n============================================\n";
@@ -271,7 +267,7 @@ int main() {
                     }
                 }
 
-                // 3. Generate report & sorted category breakdown via partner's recursive functions
+                // 3. Generate report & sorted category breakdown 
                 Report rep = makeReport(monthAmounts, monthCount, skippedCount);
                 vector<pair<string, double> > sortedTypes =
                     getSortedTypes(monthAmounts, monthCategories, monthCount);

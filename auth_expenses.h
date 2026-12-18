@@ -8,46 +8,46 @@ const int MAX_EXPENSES = 1000;
 // Account registration and login (loads user expenses into 1D parallel arrays)
 void registerStudent();
 
-bool loginStudent(string &loggedInUser,
+bool loginStudent(std::string &loggedInUser,
                   double &monthlyBudget,
                   bool &isStudent,
                   double amounts[],
-                  string categories[],
+                  std::string categories[],
                   int months[],
-                  string dates[],
+                  std::string dates[],
                   int &expenseCount,
                   double &runningTotal);
 
 // Expense CRUD operations synced with expenses.txt
-void addExpense(const string &loggedInUser,
+void addExpense(const std::string &loggedInUser,
                 double amounts[],
-                string categories[],
+                std::string categories[],
                 int months[],
-                string dates[],
+                std::string dates[],
                 int &expenseCount,
                 double &runningTotal,
                 double monthlyBudget);
 
 void viewExpenses(const double amounts[],
-                  const string categories[],
+                  const std::string categories[],
                   const int months[],
-                  const string dates[],
+                  const std::string dates[],
                   int expenseCount);
 
-void editExpense(const string &loggedInUser,
+void editExpense(const std::string &loggedInUser,
                  double amounts[],
-                 string categories[],
+                 std::string categories[],
                  int months[],
-                 string dates[],
+                 std::string dates[],
                  int expenseCount,
                  double &runningTotal,
                  double monthlyBudget);
 
-void deleteExpense(const string &loggedInUser,
+void deleteExpense(const std::string &loggedInUser,
                    double amounts[],
-                   string categories[],
+                   std::string categories[],
                    int months[],
-                   string dates[],
+                   std::string dates[],
                    int &expenseCount,
                    double &runningTotal,
                    double monthlyBudget);
