@@ -2,7 +2,7 @@
 #include <fstream>
 #include <string>
 #include <ctime>
-#include "mess.h"
+#include "mes.h"
 using namespace std;
 
 void Textfiles()
@@ -80,6 +80,13 @@ double messCalc(double *dailyBills, int const breakfastRate, int const lunchRate
     cout << "1)Breakfast\n" << "2)Lunch+Dinner\n" << "3)Both\n" << "4)None\n";
     cout << "Enter  your expense Type: ";
     cin >> choice;
+    if (!(cin >> choice))
+{
+    cin.clear();
+    cin.ignore(1000, '\n');
+    cout << "Enter a valid no!\n";
+    return -1;
+}
     switch (choice)
     {
     case 1:
@@ -138,6 +145,15 @@ int absentCounter(int &absentLunchDinner, int &absentBreakfast, int &presentDays
             return -1;
     }
     return 0;
+}
+bool alreadyEntered(int day, int month, int year)
+{
+    ifstream in("absent.txt");
+    string status;
+    int d, m, y;
+    while (in >> status >> d >> m >> y)
+        if (d == day && m == month && y == year) return true;
+    return false;
 }
 
 double messBill(int const day, int const targetMonth, int const targetYear)
