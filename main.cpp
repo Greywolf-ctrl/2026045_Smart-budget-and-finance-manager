@@ -4,11 +4,10 @@
 #include <string>
 #include <vector>
 #include <limits>
+using namespace std;
 #include "auth_expenses.h"
 #include "mess.h"
 #include "report.h"
-
-using namespace std;
 
 static void clearMainInputBuffer() {
     cin.clear();
