@@ -1,0 +1,4 @@
+abdullah|20000.00|food|12|2026-12-18
+abdullah|456789.00|books|12|2026-12-18
+muhammad|7000.00|entertainment|12|2026-12-18
+muhammad|200.00|transport|12|2026-12-18

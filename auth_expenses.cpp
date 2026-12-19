@@ -19,6 +19,7 @@ static void clearAuthInputBuffer() {
 }
 
 // Automatically fetches current YYYY-MM-DD date and month (1-12) via <ctime>
+
 static void getCurrentDateInfo(string &dateStr, int &monthOut) {
     time_t now = time(0);
     tm *ltm = localtime(&now);
@@ -27,11 +28,22 @@ static void getCurrentDateInfo(string &dateStr, int &monthOut) {
     int month = 1 + ltm->tm_mon;
     int day = ltm->tm_mday;
 
-    char buffer[16];
-    snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d", year, month, day);
-    dateStr = buffer;
+    string yearStr = to_string(year);
+
+    string monthStr = to_string(month);
+    if (month < 10) {
+        monthStr = "0" + monthStr;
+    }
+
+    string dayStr = to_string(day);
+    if (day < 10) {
+        dayStr = "0" + dayStr;
+    }
+
+    dateStr = yearStr + "-" + monthStr + "-" + dayStr;
     monthOut = month;
 }
+
 
 static bool usernameExists(const string &targetUser) {
     ifstream inFile(USERS_FILE);
