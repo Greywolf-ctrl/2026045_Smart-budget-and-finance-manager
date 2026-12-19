@@ -93,9 +93,13 @@ int main() {
         if (isStudent) {
             cout << "6. Log Daily Mess Attendance & Bill\n";
             cout << "7. View Monthly Mess Bill & Attendance Summary\n";
+            cout << "8. Generate Monthly Analytics Report\n";
+            cout << "9. Category Spending Total\n";
+        } else {
+            cout << "6. Generate Monthly Analytics Report\n";
+            cout << "7. Category Spending Total\n";
         }
-        cout << "8. Generate Monthly Analytics Report\n";
-        cout << "9. Recursive Category Total Lookup\n";
+
         cout << "0. Logout & Exit\n";
         cout << "Enter choice: ";
 
@@ -105,8 +109,18 @@ int main() {
             menuChoice = -1;
             continue;
         }
+        int routedChoice = menuChoice;
+        if (!isStudent) {
+            if (menuChoice == 6) {
+                routedChoice = 8;
+            } else if (menuChoice == 7) {
+                routedChoice = 9;
+            } else if (menuChoice == 8 || menuChoice == 9) {
+                routedChoice = -1;
+            }
+        }
 
-        switch (menuChoice) {
+        switch (routedChoice) {
             case 1:
                 addExpense(loggedInUser, amounts, categories, months, dates,
                            expenseCount, runningTotal, monthlyBudget);
@@ -303,7 +317,7 @@ int main() {
                 double allTimeTotal = recursiveTotal(amounts, expenseCount);
                 cout << "[Success] Total in '" << targetCategory << "': PKR "
                      << fixed << setprecision(2) << categoryTotal
-                     << " (All-Time Recursive Total: PKR " << allTimeTotal << ")\n";
+                     << " (All-Time Total: PKR " << allTimeTotal << ")\n";
                 break;
             }
 
