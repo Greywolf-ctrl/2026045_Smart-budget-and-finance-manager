@@ -5,6 +5,7 @@
 #include "mess.h"
 using namespace std;
 
+// Creates Bill.txt and absent.txt if they don't exist yet
 void Textfiles()
 {
     fstream billFile("Bill.txt", ios::app);
@@ -12,6 +13,7 @@ void Textfiles()
     fstream absentFile("absent.txt", ios::app);
     absentFile.close();
 }
+// Gets today's day, month, and year from the system clock
 void date(int &day, int &month, int &year)
 
 {
@@ -21,6 +23,7 @@ day = ltm->tm_mday;
 month = ltm->tm_mon + 1;
 year = ltm->tm_year + 1900;
 }
+// Stores the selected meal's charge and saves it with the date in Bill.txt
 void saveBill(const int choice, double *dailyBills, const int breakfastRate, const int lunchRate, const int dinnerRate, const int day, const int month, const int year)
 {
     if (choice == 1) dailyBills[day - 1] = (double)breakfastRate;
@@ -37,7 +40,7 @@ void saveBill(const int choice, double *dailyBills, const int breakfastRate, con
     billFile << dailyBills[day - 1] << " " << day << " " << month << " " << year << "\n";
     billFile.close();
 }
-
+// Writes the selected meal (or Absent) and date into absent.txt
 void absentReg(const int choice, const int day, const int month, const int year)
 {
     ofstream absentFile("absent.txt", ios::app);
@@ -67,26 +70,45 @@ void absentReg(const int choice, const int day, const int month, const int year)
 
     absentFile.close();
 }
+// Checks if any entry is already saved for the given date
 bool alreadyEntered(int day, int month, int year)
+
+{
+
+    ifstream in("absent.txt");
+
+    string status;
+
+    int d, m, y;
+
+    while (in >> status >> d >> m >> y)
+
+        if (d == day && m == month && y == year) return true;
+
+    return false;
+
+}
+// Checks if the same meal (or Absent) is already saved for that date
+bool alreadyEnteredMeal(int day, int month, int year, const string &meal)
 {
     ifstream in("absent.txt");
     string status;
     int d, m, y;
     while (in >> status >> d >> m >> y)
-        if (d == day && m == month && y == year) return true;
+    {
+        if (d == day && m == month && y == year)
+        {
+            if (status == meal || status == "Absent" || meal == "Absent")
+                return true;
+        }
+    }
     return false;
 }
 
+// Displays the meal options, prevents duplicate entries, and records bill and attendance
 double messCalc(double *dailyBills, int const breakfastRate, int const lunchRate, int const dinnerRate, int const day, int const month, int const year)
 {
     int choice;
-    if (alreadyEntered(day, month, year)) 
-    {
-        cout<<"Already entered the mess for  today!\n";
-        return 0.0;
-
-    }
-    else {
     cout << "1)Breakfast\n" << "2)Lunch\n" << "3)Dinner\n" << "4)None\n";
     cout << "Enter  your expense Type: ";
 
@@ -98,28 +120,28 @@ double messCalc(double *dailyBills, int const breakfastRate, int const lunchRate
         return -1;
     }
 
-    switch (choice)
-    {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    {
-        saveBill(choice, dailyBills, breakfastRate, lunchRate, dinnerRate, day, month, year);
-        absentReg(choice, day, month, year);
-        break;
-    }
-    default:
+    string mealName;
+    if (choice == 1) mealName = "Breakfast";
+    else if (choice == 2) mealName = "Lunch";
+    else if (choice == 3) mealName = "Dinner";
+    else if (choice == 4) mealName = "Absent";
+    else
     {
         cout << "Enter a valid no!\n";
-        break;
-    }
+        return -1;
     }
 
-    if (choice >= 1 && choice <= 4) return dailyBills[day - 1];
-    else return -1;
+    if (alreadyEnteredMeal(day, month, year, mealName))
+    {
+        cout << "Already entered this meal (or Absent) for today!\n";
+        return 0.0;
+    }
+
+    saveBill(choice, dailyBills, breakfastRate, lunchRate, dinnerRate, day, month, year);
+    absentReg(choice, day, month, year);
+    return dailyBills[day - 1];
 }
-}
+// Reads Bill.txt and totals the mess bill for the given month and year
 double messBill(int const day, const int targetMonth, const int targetYear)
 {
     (void)day;
@@ -143,6 +165,7 @@ double messBill(int const day, const int targetMonth, const int targetYear)
     inFile.close();
     return totalBill;
 }
+// Reads absent.txt and counts present days, absent days, and missed meals for the month
 int absentCounter(int &absentLunchDinner,
                  
                   int &presentDays,
@@ -152,8 +175,11 @@ int absentCounter(int &absentLunchDinner,
                   const int targetMonth,
                   const int targetYear)
 {
-    string status;
+        string status;
     int fileDay, fileMonth, fileYear;
+    bool ateB[32] = {false}, ateL[32] = {false}, ateD[32] = {false};
+    bool markedAbsent[32] = {false};
+
     ifstream inFile("absent.txt");
     if (!inFile.is_open())
     {
@@ -164,42 +190,30 @@ int absentCounter(int &absentLunchDinner,
     while (inFile >> status >> fileDay >> fileMonth >> fileYear)
     {
         if (fileMonth != targetMonth || fileYear != targetYear)
-        {
             continue;
-        }
-        else if (status == "Absent")
-        {
-            absentCount++;
-        }
+        if (fileDay < 1 || fileDay > 31)
+            continue;
+
+        if (status == "Absent")
+            markedAbsent[fileDay] = true;
         else if (status == "Breakfast")
-        {
-            absentbreakfast++;
-        }
+            ateB[fileDay] = true;
         else if (status == "Lunch")
-        {
-            presentDays++;
-        }
+            ateL[fileDay] = true;
         else if (status == "Dinner")
-        {
-            absentDinner++;
-        }
+            ateD[fileDay] = true;
         else if (status == "Present")
         {
-            presentDays++;
+            ateB[fileDay] = true;
+            ateL[fileDay] = true;
+            ateD[fileDay] = true;
         }
         else if (status == "Absent(L+B)")
-        {
-            absentbreakfast++;
-        }
+            ateD[fileDay] = true;
         else if (status == "Absent(L+D)")
-        {
-            absentLunchDinner++;
-        }
+            ateB[fileDay] = true;
         else if (status == "Absent(B+D)")
-        {
-            absentbreakfast++;
-            absentDinner++;
-        }
+            ateL[fileDay] = true;
         else
         {
             inFile.close();
@@ -208,5 +222,20 @@ int absentCounter(int &absentLunchDinner,
     }
 
     inFile.close();
+
+    for (int d = 1; d <= 31; d++)
+    {
+        if (markedAbsent[d])
+            absentCount++;
+        else if (ateB[d] && ateL[d] && ateD[d])
+            presentDays++;
+        else if (ateB[d] || ateL[d] || ateD[d])
+        {
+            if (!ateB[d]) absentbreakfast++;
+            if (!ateL[d] && !ateD[d]) absentLunchDinner++;
+            else if (!ateD[d]) absentDinner++;
+        }
+    }
+
     return 0;
 }
